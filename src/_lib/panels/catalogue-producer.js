@@ -11,8 +11,8 @@ export default {
   // src/_includes/panel/catalogue-producer/how-<id>.njk. Its words are the panel's notes below and PLAN.md's: matching
   // and Check (D51), the build area inside the margins (§5), inserts (D53) and tables (D54), the strip (src/ui/strip.ts).
   how: {
-    heading: "How the brief becomes catalogue pages",
-    intro: "Automated Assemblr builds catalogue pages from an Excel brief and your folders of images, and keeps the brief and the pages in step.",
+    heading: "Catalogue automation for InDesign",
+    intro: "From product images and copy to page layouts, Automated Assemblr builds your catalogue from an Excel brief. Products are matched, images arranged, copy styled and pages built to your grid, ready for you to refine, rearrange or change as the brief evolves.",
     // The hero's spread, made as you scroll (panel/catalogue-producer/build.njk): the empty spread held at the top of
     // the window, the panel's settings scrolling under it, each step adding what it sets to the pages. A step's `cap`
     // names the spread at that step; its drawing is build-<id>.njk.
