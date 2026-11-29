@@ -1,0 +1,18 @@
+---
+permalink: /sitemap.xml
+eleventyExcludeFromCollections: true
+---
+{#- Every page for search engines (robots.txt names this file), at the live address (site.txt url): the pages that
+    aren't paginated (collections.all lists only the first page of apps.njk and products.njk), then every app page and
+    every product page from the catalogue. Test pages (/dev/) and the 404 page are left out. No dates: the build's
+    checkout gives every file the same one. #}
+{%- set urls = [] %}
+{%- for p in collections.all %}{% if not p.url.startsWith("/dev/") and p.url != "/404.html" %}{% if p.url not in urls %}{% set urls = (urls.push(p.url), urls) %}{% endif %}{% endif %}{% endfor %}
+{%- for app in catalog.apps %}{% if app.url not in urls %}{% set urls = (urls.push(app.url), urls) %}{% endif %}{% endfor %}
+{%- for p in catalog.products %}{% if p.url not in urls %}{% set urls = (urls.push(p.url), urls) %}{% endif %}{% endfor -%}
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{%- for url in urls | sort %}
+  <url><loc>{{ site.url }}{{ url }}</loc></url>
+{%- endfor %}
+</urlset>

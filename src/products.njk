@@ -6,7 +6,8 @@ pagination:
   alias: product
 permalink: "{{ product.url }}"
 eleventyComputed:
-  title: "{{ product.name }} for {{ product.appName }}"
-  description: "{{ product.tagline }} {{ product.description }}"
+  # A product's own searchTitle and searchDescription (its text file), when it has them, for what people search for.
+  title: "{{ product.searchTitle or (product.name + ' for ' + product.appName) }}"
+  description: "{{ product.searchDescription or (product.tagline + ' ' + product.description) }}"
 ---
 {% include "partials/product-page.njk" %}
