@@ -11,7 +11,7 @@ const guide = [
   {
     id: "basics", label: "The basics", nav: "Basics", heading: "The basic setup",
     subhead: "Start with the basics: set up your first rollout and learn how to populate and resize frames. Then explore the advanced settings, individual controls and everyday workflows.",
-    intro: "A first rollout needs four things: master frames on one page, shared components where the masters use the same element, a role for each component, and a page of empty frames. Everything else is optional.",
+    intro: "A first rollout needs four things: master frames on one page, shared components where the masters use the same element, a role for each component, and a page of empty frames.",
     steps: [
       { id: "masters", name: "A masters page", text: "Design the master frames yourself, for example a tall, a square and a wide one, and put them on a page with [MASTERS] in its name. Frame Multiplier finds that page by itself. Every visible frame directly on the page is a master. Frames inside a section or a group aren't read." },
       { id: "components", name: "Shared components where they fit", text: "Make the background, hero, headline, logo and legal components. Where two or more masters use the same element, use an instance of the same main component in each. That's how Frame Multiplier knows the headline in the square is the headline in the wide one, and blends between them. The masters don't all need the same components: a wide master can use a headline of its own, for example. A component is blended only between the masters that use it." },
