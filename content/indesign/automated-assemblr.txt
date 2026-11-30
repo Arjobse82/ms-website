@@ -1,6 +1,6 @@
 name: Automated Assemblr
 tagline: Catalogue pages, built from an Excel brief.
-description: Automated Assemblr builds catalogue pages in InDesign from your Excel brief and image folders, keeping product data synchronised with the spreadsheet throughout the production process. Changes made in either InDesign or Excel can be tracked and updated as your catalogue evolves.
+description: Automated Assemblr builds catalogue pages in InDesign from your Excel brief and image folders, keeping product data synchronised with the spreadsheet throughout the production process.
 price: US$99 a month
 // The title and description search engines show (the page's <title> and meta description), for what people search for.
 searchTitle: Catalogue automation for InDesign: Automated Assemblr
