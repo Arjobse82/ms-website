@@ -63,7 +63,7 @@
     <div class="hw-hero" id="how">
       <p class="label hw-hero-label reveal">How it works</p>
       <h2 class="t-l hw-hero-title reveal">{{ how.heading }}</h2>
-      <p class="pt-intro hw-hero-intro reveal">{{ how.intro }}</p>
+      {%- if how.intro %}<p class="pt-intro hw-hero-intro reveal">{{ how.intro }}</p>{% endif %}
       {% include "partials/panel-how.njk" %}
     </div>
     {%- endif %}
@@ -140,7 +140,7 @@
   <div class="container container-wide">
     <div class="section-head reveal"><span class="section-index">{{ n | pad }}</span><span class="label">How it works</span></div>
     <h2 class="t-l section-title pt-heading reveal">{{ how.heading }}</h2>
-    <p class="pt-intro reveal">{{ how.intro }}</p>
+    {%- if how.intro %}<p class="pt-intro reveal">{{ how.intro }}</p>{% endif %}
     {#- A panel whose `how` has `build`: its hero made as you scroll, before its steps (panel/<panel>/build.njk). #}
     {%- if how.build %}{% include "panel/" + panelId + "/build.njk" %}{% endif %}
     {% include "partials/panel-how.njk" %}

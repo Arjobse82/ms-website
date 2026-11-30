@@ -73,7 +73,7 @@
   <div class="container container-wide">
     <div class="section-head reveal"><span class="section-index">{{ n | pad }}</span><span class="label">How it works</span></div>
     <h2 class="t-l section-title pt-heading reveal">{{ how.heading }}</h2>
-    <p class="pt-intro reveal">{{ how.intro }}</p>
+    {%- if how.intro %}<p class="pt-intro reveal">{{ how.intro }}</p>{% endif %}
     {% include "partials/panel-how.njk" %}
   </div>
 </section>
