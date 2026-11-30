@@ -41,7 +41,7 @@
   <div class="container container-wide">
     <div class="section-head reveal"><span class="section-index">{{ (n + loop.index0) | pad }}</span><span class="label">{{ g.label }}</span></div>
     <h2 class="t-l section-title pt-heading reveal">{{ g.heading }}</h2>
-    <p class="pt-intro reveal">{{ g.intro }}</p>
+    {%- if g.intro %}<p class="pt-intro reveal">{{ g.intro }}</p>{% endif %}
     {% include "partials/panel-how.njk" %}
   </div>
 </section>

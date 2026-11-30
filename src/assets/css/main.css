@@ -1564,6 +1564,7 @@ a.tile:hover .tile-photo { --lift: 1.05; }
 
 .pt-heading { margin-bottom: 16px; }
 .pt-intro { max-width: 680px; margin-bottom: 48px; font-size: 19px; line-height: 1.42; color: var(--fg-2); }
+.pt-heading + .hw-steps { margin-top: 48px; }
 .pt { display: grid; grid-template-columns: 420px minmax(0, 1fr); gap: 64px; align-items: start; }
 .pt [hidden] { display: none !important; }
 .pt-group + .pt-group { margin-top: 88px; padding-top: 72px; border-top: 1px solid var(--line); }
