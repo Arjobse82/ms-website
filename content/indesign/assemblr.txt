@@ -1,6 +1,7 @@
 name: Assemblr
 tagline: Image layouts in InDesign, from one frame.
 description: Assemblr arranges images inside a single frame on your InDesign page. Pick an arrangement, put a badge on any corner, then resize the frame and Assemblr lays everything out again to fit.
+price: US$25 a month
 
 # highlights
 
@@ -26,7 +27,7 @@ Arrangements: Line-up, Grid, Mosaic, Pins and Puzzle
 Undo: Every action is one undo step
 Platform: macOS. No account, no internet connection needed
 Availability: Adobe Exchange
-Price: To be announced
+Price: US$25 a month
 
 # video
 
