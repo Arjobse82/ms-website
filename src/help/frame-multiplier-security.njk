@@ -1,0 +1,99 @@
+---
+layout: layouts/help.njk
+permalink: /help/frame-multiplier/security/
+stylesheet: docpage
+title: Frame Multiplier security
+description: "How Frame Multiplier's order server is run and secured, who can see its data, and how to report a security problem."
+eleventyExcludeFromCollections: true
+---
+{#- Frame Multiplier VERSION 2's security page (monocode.campaign-manager rollout-v2-app/, the order server
+    tools/fm2-order-worker/worker.js). Written 2026-12-07 after Figma's security self-assessment marked
+    "Frame Multiplier → Pay Per Resize" as not following its data security best practices: a plugin that sends
+    data from the file to a server its developer hosts must PUBLISH how it handles vulnerabilities (form 1b), name
+    the security standards met (1c), and say who can access the data (4c). The form's answers point here.
+    Check every line against worker.js, scripts/fm2-deploy-worker.mjs and release-config.ts whenever they change.
+    The reply and fix times below are the owner's to confirm before this is pushed. -#}
+<nav class="localnav theme-light" aria-label="Frame Multiplier">
+  <div class="localnav-content">
+    <a class="localnav-title" href="/help/frame-multiplier/">Frame Multiplier</a>
+    <div class="localnav-menu">
+      <ul class="localnav-links"><li><a href="/help/frame-multiplier/">Help</a></li><li><a href="/help/frame-multiplier/privacy/">Privacy</a></li><li><a href="/help/frame-multiplier/terms/">Terms</a></li></ul>
+    </div>
+  </div>
+</nav>
+<div class="doc theme-light">
+<div class="container doc-col">
+{% raw %}
+  <h1>Security</h1>
+  <p class="updated">Last updated: 7 December 2026</p>
+
+  <p>This page covers Frame Multiplier, the free Figma plugin where you pay to release frames, and the
+    order server it talks to. What the plugin sends and what the server keeps is on the
+    <a href="/help/frame-multiplier/privacy/">privacy page</a>.</p>
+
+  <h2>Report a security problem</h2>
+
+  <p>Email <a href="mailto:{% endraw %}{{ site.support }}{% raw %}?subject=Security">{% endraw %}{{ site.support }}{% raw %}</a>
+    with "Security" in the subject. Tell us what you found, how to reproduce it, and the Release number
+    at the foot of the plugin's settings window.</p>
+  <ul>
+    <li>We reply within 3 working days to say we have it and what happens next.</li>
+    <li>A problem that exposes someone's data, or lets frames be released without paying, is fixed
+      first. We aim to have it fixed within 7 days, and anything else within 30.</li>
+    <li>We tell you when it is fixed, and credit you on this page if you want us to.</li>
+    <li>If anyone's data was exposed, we email the people affected and say what happened.</li>
+  </ul>
+  <p>Please test only with your own files and your own credit, don't run load tests against the order
+    server, and don't publish details until the problem is fixed or 90 days have passed. We don't pay
+    bounties.</p>
+
+  <h2>How the order server is run</h2>
+
+  <ul>
+    <li><strong>Hosting.</strong> The order server runs on Cloudflare Workers, and its data is in
+      Cloudflare's D1 database service, which encrypts it at rest (AES-256). It is reached only over
+      HTTPS.</li>
+    <li><strong>One address.</strong> The plugin's Figma manifest allows that one address and no
+      other, and Figma blocks any other request the plugin could make.</li>
+    <li><strong>No accounts.</strong> The plugin has no sign-in and no passwords. A balance belongs to a
+      credit code: 128 random bits, kept in Figma's storage for the plugin on your computer and never in
+      the file. It is sent in the body of an HTTPS request, never in an address.</li>
+    <li><strong>Signed releases.</strong> When a release is paid, the server signs it with an Ed25519
+      key. The plugin checks that signature before it lays out a frame, so a release can't be forged in
+      the file. The private key exists only as a Cloudflare secret.</li>
+    <li><strong>Payments.</strong> Stripe and Lemon Squeezy run the checkouts; card details never reach
+      us. Credit is added only when the payment company's message carries a valid signature from it.</li>
+    <li><strong>Secrets.</strong> The signing key and the payment companies' keys are held as
+      Cloudflare secrets, not in the code.</li>
+    <li><strong>No admin route.</strong> The server has no route for changing orders or balances.
+      Support changes, such as an extra round on an order, are made from Monochrome Systems' own
+      Cloudflare account.</li>
+    <li><strong>Limits.</strong> One internet address can make 20 calls a minute to each route. An
+      unpaid order is deleted after 7 days.</li>
+  </ul>
+
+  <h2>Who can see the data</h2>
+
+  <p>Only Monochrome Systems, through its own Cloudflare, Stripe and Lemon Squeezy accounts. We use the
+    data to count rounds, keep balances and answer support and refund questions. We don't sell it, share
+    it or use it for anything else. Cloudflare, Stripe and Lemon Squeezy handle it under their own
+    terms.</p>
+
+  <h2>Standards</h2>
+
+  <p>Monochrome Systems is a small developer and holds no security certification of its own. The
+    services the data is kept with do: Cloudflare is certified to ISO 27001 and audited to SOC 2 Type II,
+    and Stripe is certified to PCI DSS Level 1.</p>
+
+  <h2>Updates</h2>
+
+  <p>The plugin and the order server are built from one source repository with version control. Each
+    change is tested by an automated suite before it is published. A new plugin version is published
+    on Figma Community, and Figma gives it to every user the next time they run the plugin. The order
+    server is deployed by a script, then checked against the live address with a second one.</p>
+
+  <h2>Contact</h2>
+  <p>Security reports and questions: <a href="mailto:{% endraw %}{{ site.support }}{% raw %}">{% endraw %}{{ site.support }}{% raw %}</a>.</p>
+{% endraw %}
+</div>
+</div>

@@ -35,6 +35,9 @@ jobs:
       - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
+          # For /.well-known/security.txt (2026-12-07): v5 leaves out dot folders unless asked. The only
+          # dot folder the build writes is .well-known; the checkout carries no .DS_Store.
+          include-hidden-files: true
 
   deploy:
     needs: build
