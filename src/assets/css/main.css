@@ -1301,7 +1301,7 @@ a.tile:hover .tile-photo { --lift: 1.05; }
 /* About ------------------------------------------------------------------ */
 
 /* A mark after a product's name in its page heading (Ad Agent's ™, its text file's `mark`). */
-.hero-mark { font-size: 0.4em; font-weight: 400; vertical-align: 1em; margin-left: 0.04em; line-height: 0; }
+.hero-mark { font-size: 0.2em; font-weight: 400; vertical-align: 2.7em; margin-left: 0.04em; line-height: 0; }
 
 .about-hero { padding: 80px 0 0; }
 .about-hero-kind { margin-bottom: 12px; }
