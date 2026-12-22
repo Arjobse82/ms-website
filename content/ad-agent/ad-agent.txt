@@ -1,4 +1,6 @@
 name: Ad Agent
+// The mark after its name in the heading of its own page (not in running text or menus).
+mark: ™
 tagline: Automate campaign production across InDesign and Figma. Build every size from your masters, apply client amends across the campaign, track revisions and prepare files for delivery.
 // The short line on its card in a row of products (the home page's Lineup, an app page's cards), when the tagline is too long for one.
 cardLine: Campaign production, from brief to delivery.

@@ -39,7 +39,7 @@
 <section class="product-hero {{ look }}" id="overview">
   <div class="container">
     <p class="label product-hero-kind">{{ product.kind | labelText | safe }}</p>
-    <h1 class="t-hero">{{ product.name }}</h1>
+    <h1 class="t-hero">{{ product.name }}{% if product.mark %}<span class="hero-mark">{{ product.mark }}</span>{% endif %}</h1>
     <p class="t-subhead product-hero-subhead">{{ product.tagline }}</p>
     <div class="cta-row">
       {% set p = product %}{% include "partials/get-button.njk" %}
