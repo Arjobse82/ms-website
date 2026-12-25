@@ -24,7 +24,7 @@ eleventyExcludeFromCollections: true
 <div class="container doc-col">
 {% raw %}
   <h1>Privacy</h1>
-  <p class="updated">Last updated: 7 December 2026</p>
+  <p class="updated">Last updated: 25 December 2026</p>
 
   <p>This page covers Frame Multiplier, the free Figma plugin where you pay to release frames. The
     subscription version of the plugin makes no network connections and has
@@ -85,8 +85,8 @@ eleventyExcludeFromCollections: true
     number of frames and, if you turned it on, the file's name). Your balance is the sum of these.</p>
   <p>For each order: its id, the file's token, the frame ids, the price, when it was made and paid, the
     payment's reference number, whether it was refunded, and how many rounds and days it allows. For
-    each frame in it: how many rounds have been delivered. For each delivery: its random number, the
-    frames it counted and when. Nothing in this identifies you without the payment company's records.</p>
+    each frame in it: how many rounds have been delivered, and when it was first delivered, because
+    its 40 days run from then. For each delivery: its random number, the frames it counted and when. Nothing in this identifies you without the payment company's records.</p>
   <p>The data is kept in Cloudflare's database service, encrypted at rest. Only Monochrome Systems can
     read it, through its own Cloudflare account. We use it to count rounds, keep your balance and
     answer support questions. We don't sell it, share it or use it for anything else.</p>
@@ -106,12 +106,12 @@ eleventyExcludeFromCollections: true
     <li><strong>On your masters:</strong> the settings you choose in Setup, such as a layer's role, a pin
       or a clamp.</li>
     <li><strong>On each frame:</strong> a description of its layers so the next Scan can skip frames that
-      haven't changed; its low-res preview image; and, once it is released, which order covers it and
+      haven't changed; its preview image; and, once it is released, which order covers it and
       how many rounds have been delivered.</li>
     <li><strong>On the file:</strong> the masters page you chose; the subject outlines of your images; the
       file's token and the orders still waiting for payment; and the server's signed proof of payment
-      for each paid order.</li>
-    <li><strong>Delivered rounds</strong> are new pages in the file, named after the page and the round.</li>
+      for each paid order, with when each of its frames was first delivered.</li>
+    <li><strong>Delivered rounds</strong> are on their own pages in the file, named after the page and the round.</li>
   </ul>
 
   <h2>What is kept on your computer</h2>
