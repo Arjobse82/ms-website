@@ -61,8 +61,8 @@ eleventyExcludeFromCollections: true
       on your computer.</li>
     <li><strong>For each delivery:</strong> the order's id, the file's token, the ids of the frames being
       delivered and a random number for that delivery, so the server can count the round once.</li>
-    <li><strong>Orders from the first version</strong>, paid one checkout per order: the order's id, to ask
-      whether it has been paid.</li>
+    <li><strong>To look up an order</strong>, when its frames are out of rounds or support has sent you an
+      order id: the order's id.</li>
   </ul>
   <p>Like any website, Cloudflare sees the internet address each request comes from. The order server
     uses it to limit how many calls one address can make in a minute, and does not store it.</p>
@@ -72,10 +72,8 @@ eleventyExcludeFromCollections: true
   <p>Credit is bought through Stripe's checkout. Stripe is the seller, so the sale is made through it:
     it takes your name, email, billing country and payment details, charges you, handles any tax, and
     sends your receipt. Its own <a href="https://stripe.com/privacy">privacy policy</a> covers what it
-    does with them. Orders made before credit went through Lemon Squeezy in the same way, under
-    <a href="https://www.lemonsqueezy.com/privacy">its privacy policy</a>. We never see your card
-    details.</p>
-  <p>We can see in Stripe or Lemon Squeezy the name, email and country on each payment, and the
+    does with them. We never see your card details.</p>
+  <p>We can see in Stripe the name, email and country on each payment, and the
     amount. We use them to answer your support and refund questions, and for our own accounts. The
     order server stores the payment's reference number, not your name or email.</p>
 
@@ -91,7 +89,7 @@ eleventyExcludeFromCollections: true
     read it, through its own Cloudflare account. We use it to count rounds, keep your balance and
     answer support questions. We don't sell it, share it or use it for anything else.</p>
   <ul>
-    <li><strong>An unpaid order</strong> is deleted 7 days after it was made.</li>
+    <li><strong>An unpaid checkout</strong> is deleted 7 days after it was made.</li>
     <li><strong>A paid order</strong> is kept, because the server counts its rounds and every copy of
       the file draws on the same count. Once its rounds have ended, email us and we will delete it.</li>
     <li><strong>A credit code and its history</strong> are kept while there is credit on it. Once the
@@ -134,7 +132,6 @@ eleventyExcludeFromCollections: true
   <ul>
     <li><strong>Cloudflare</strong> hosts the order server.</li>
     <li><strong>Stripe</strong> runs the checkout and payment for credit.</li>
-    <li><strong>Lemon Squeezy</strong> ran the checkout for orders made before credit.</li>
     <li><strong>Formspree</strong> carries the setup request form, only if you use it.</li>
     <li><strong>Figma</strong> runs the plugin, under Figma's own terms.</li>
   </ul>

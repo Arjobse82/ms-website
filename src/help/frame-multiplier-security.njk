@@ -25,7 +25,7 @@ eleventyExcludeFromCollections: true
 <div class="container doc-col">
 {% raw %}
   <h1>Security</h1>
-  <p class="updated">Last updated: 7 December 2026</p>
+  <p class="updated">Last updated: 25 December 2026</p>
 
   <p>This page covers Frame Multiplier, the free Figma plugin where you pay to release frames, and the
     order server it talks to. What the plugin sends and what the server keeps is on the
@@ -61,22 +61,22 @@ eleventyExcludeFromCollections: true
     <li><strong>Signed releases.</strong> When a release is paid, the server signs it with an Ed25519
       key. The plugin checks that signature before it lays out a frame, so a release can't be forged in
       the file. The private key exists only as a Cloudflare secret.</li>
-    <li><strong>Payments.</strong> Stripe and Lemon Squeezy run the checkouts; card details never reach
-      us. Credit is added only when the payment company's message carries a valid signature from it.</li>
-    <li><strong>Secrets.</strong> The signing key and the payment companies' keys are held as
-      Cloudflare secrets, not in the code.</li>
+    <li><strong>Payments.</strong> Stripe runs the checkout; card details never reach us. Credit is
+      added only when Stripe's message carries a valid signature from it.</li>
+    <li><strong>Secrets.</strong> The signing key and the Stripe keys are held as Cloudflare
+      secrets, not in the code.</li>
     <li><strong>No admin route.</strong> The server has no route for changing orders or balances.
       Support changes, such as an extra round on an order, are made from Monochrome Systems' own
       Cloudflare account.</li>
     <li><strong>Limits.</strong> One internet address can make 20 calls a minute to each route. An
-      unpaid order is deleted after 7 days.</li>
+      unpaid checkout is deleted after 7 days.</li>
   </ul>
 
   <h2>Who can see the data</h2>
 
-  <p>Only Monochrome Systems, through its own Cloudflare, Stripe and Lemon Squeezy accounts. We use the
+  <p>Only Monochrome Systems, through its own Cloudflare and Stripe accounts. We use the
     data to count rounds, keep balances and answer support and refund questions. We don't sell it, share
-    it or use it for anything else. Cloudflare, Stripe and Lemon Squeezy handle it under their own
+    it or use it for anything else. Cloudflare and Stripe handle it under their own
     terms.</p>
 
   <h2>Standards</h2>
