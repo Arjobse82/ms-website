@@ -9,7 +9,7 @@ eleventyExcludeFromCollections: true
 {#- The terms of Frame Multiplier VERSION 2, the free plugin with paid releases (monocode.campaign-manager
     rollout-v2-app/; release.ts holds the numbers, tools/fm2-order-worker/worker.js the server's rules; audit G12
     and O3 in docs/fable_fm2-release-audit-plan.md). Written 2026-11-26. Keep the prices, rounds and days in step
-    with release.ts and the request page. The refund rule is the owner's to confirm. Not in the nav until
+    with release.ts and the request page. The refund rules are the owner's (2026-12-25). Not in the nav until
     version 2 is published. -#}
 <nav class="localnav theme-light" aria-label="Frame Multiplier">
   <div class="localnav-content">
@@ -23,7 +23,7 @@ eleventyExcludeFromCollections: true
 <div class="container doc-col">
 {% raw %}
   <h1>Terms</h1>
-  <p class="updated">Last updated: 26 November 2026</p>
+  <p class="updated">Last updated: 25 December 2026</p>
 
   <p>These terms cover Frame Multiplier, the free Figma plugin where you pay to release frames, and our
     setup service for it. By releasing frames you agree to them. Monochrome Systems makes the plugin
@@ -31,21 +31,22 @@ eleventyExcludeFromCollections: true
 
   <h2>Previews are free</h2>
 
-  <p>The plugin is free to install and use. Multiply makes a low-res, watermarked JPEG preview of each
-    frame's layout, as often as you like, at no cost. Previews are for checking the rollout; they are
-    not working artwork.</p>
+  <p>The plugin is free to install and use. Multiply makes a JPEG preview of each frame's
+    layout, as often as you like, at no cost. Each preview is made at a reduced size and has a dashed
+    edge. Previews are for checking the rollout; they are not working artwork.</p>
 
   <h2>What a release buys</h2>
 
   <ul>
     <li><strong>The frames in the order.</strong> Releasing turns the previews of the frames you chose
-      into working frames, laid out from your masters and delivered on a new page in your file. The
-      page you work on keeps its previews.</li>
-    <li><strong>Four rounds.</strong> A release is four deliveries of the same frames: the release itself
-      and three more. Each round is delivered on its own new page, so you can change the masters, check
-      the previews and deliver again.</li>
-    <li><strong>40 days.</strong> Rounds 2 to 4 must be delivered within 40 days of payment, and the
-      plugin shows the last day. Round 1 has no time limit.</li>
+      into working frames, laid out from your masters and delivered on a separate page in your file.
+      The page you work on keeps its previews.</li>
+    <li><strong>Three rounds.</strong> A release is three deliveries of the same frames: the release
+      itself and two more. Each round has its own page, so you can change the masters, check the
+      previews and deliver again. Frames you release later join the page for their round.</li>
+    <li><strong>40 days.</strong> Rounds 2 and 3 must be delivered within 40 days of the frame's first
+      delivery, and the plugin shows the last day. Round 1 has no time limit. Frames first delivered on
+      different days have different last days.</li>
     <li><strong>Per frame.</strong> A round is counted for each frame delivered. A duplicate of a frame
       is a new frame and is not covered. A copy of the file shares the original's rounds; it doesn't
       get its own.</li>
@@ -57,16 +58,17 @@ eleventyExcludeFromCollections: true
 
   <h2>Price</h2>
 
-  <p>A$1 a frame, with an A$9 minimum per order, in Australian dollars. The price is shown on the
-    Release button before you order, and any tax is shown at checkout. There is no subscription and
-    no credit is kept: you pay for each order.</p>
+  <p>A$1 a frame, in Australian dollars, with no minimum. The price is shown on the Release button.
+    Releases are paid from credit, which you buy in packs of A$20, A$50 or A$100, or a larger amount if
+    a release needs it. If your credit doesn't cover a release, the plugin opens the checkout. Any tax
+    is added there. There is no subscription.</p>
+  <p>Your credit is held against a credit code, which the plugin keeps on your computer. To use the
+    same credit on another computer, email us.</p>
 
   <h2>Payment</h2>
 
-  <p>Payment is taken by Lemon Squeezy, which is the merchant of record for the sale: it charges you,
-    handles any tax and sends the receipt. Its
-    <a href="https://www.lemonsqueezy.com/buyer-terms">buyer terms</a> apply to the payment as well as
-    these. Paying outside Figma is how this plugin works; Figma does not take or hold the payment.</p>
+  <p>Credit is bought through Stripe's checkout. Stripe is the seller: it charges you, handles any tax
+    and sends the receipt. The terms shown at the checkout apply to the payment as well as these. Paying outside Figma is how this plugin works; Figma does not take or hold the payment.</p>
 
   <h2>Delivering</h2>
 
@@ -79,9 +81,11 @@ eleventyExcludeFromCollections: true
 
   <h2>Refunds</h2>
 
-  <p>If a release doesn't work and we can't fix it, email us within 30 days of payment with the order
-    number on your receipt and we will refund it in full. A refunded order ends its remaining rounds;
-    pages already delivered stay in your file.</p>
+  <p>If a release doesn't work and we can't fix it, email us within 30 days of the release with your
+    Stripe receipt and the date of the release, and we will refund what the release cost. Pages already
+    delivered stay in your file.</p>
+  <p>Credit doesn't expire. If you haven't used any of a pack, email us within 30 days of buying it and
+    we will refund it in full.</p>
   <p>Nothing in these terms limits your rights under the Australian Consumer Law, or the consumer laws
     of your own country.</p>
 
@@ -89,8 +93,8 @@ eleventyExcludeFromCollections: true
 
   <p>If you <a href="/help/frame-multiplier/request/">ask us to set up a file</a>, setup is free. You
     see every size as a preview before you decide. If you release the frames, the release costs A$1 a
-    frame with an A$49 minimum, and covers the same four rounds in 40 days. If you don't release,
-    you pay nothing. With edit access we work in your file; remove our access when the job is done.</p>
+    frame, and covers the same three rounds, with rounds 2 and 3 within 40 days of the first delivery.
+    If you don't release, you pay nothing. With edit access we work in your file; remove our access when the job is done.</p>
 
   <h2>Your work</h2>
 
