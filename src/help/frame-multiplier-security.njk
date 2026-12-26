@@ -25,7 +25,7 @@ eleventyExcludeFromCollections: true
 <div class="container doc-col">
 {% raw %}
   <h1>Security</h1>
-  <p class="updated">Last updated: 25 December 2026</p>
+  <p class="updated">Last updated: 26 December 2026</p>
 
   <p>This page covers Frame Multiplier, the free Figma plugin where you pay to release frames, and the
     order server it talks to. What the plugin sends and what the server keeps is on the
@@ -68,7 +68,8 @@ eleventyExcludeFromCollections: true
     <li><strong>No admin route.</strong> The server has no route for changing orders or balances.
       Support changes, such as an extra round on an order, are made from Monochrome Systems' own
       Cloudflare account.</li>
-    <li><strong>Limits.</strong> One internet address can make 20 calls a minute to each route. An
+    <li><strong>Limits.</strong> One internet address can make 20 calls a minute to most routes, 60 to
+      check a balance and 120 to deliver rounds. An
       unpaid checkout is deleted after 7 days.</li>
   </ul>
 

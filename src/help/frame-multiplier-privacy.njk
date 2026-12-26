@@ -24,7 +24,7 @@ eleventyExcludeFromCollections: true
 <div class="container doc-col">
 {% raw %}
   <h1>Privacy</h1>
-  <p class="updated">Last updated: 25 December 2026</p>
+  <p class="updated">Last updated: 26 December 2026</p>
 
   <p>This page covers Frame Multiplier, the free Figma plugin where you pay to release frames. The
     subscription version of the plugin makes no network connections and has
@@ -92,8 +92,12 @@ eleventyExcludeFromCollections: true
     <li><strong>An unpaid checkout</strong> is deleted 7 days after it was made.</li>
     <li><strong>A paid order</strong> is kept, because the server counts its rounds and every copy of
       the file draws on the same count. Once its rounds have ended, email us and we will delete it.</li>
-    <li><strong>A credit code and its history</strong> are kept while there is credit on it. Once the
-      balance is used up, email us and we will delete them.</li>
+    <li><strong>A credit code and its history</strong> are kept, even if its first checkout was never
+      paid, so the code still works when you come back to it. Once there is no credit on it, email us
+      and we will delete them.</li>
+    <li><strong>A release that was never made:</strong> if the plugin asks about one, the server keeps
+      that release's id for 30 days, so it can't be charged later by mistake. The id is made from your
+      credit code, the file's token and a random number, and none of them can be read back from it.</li>
   </ul>
 
   <h2>What is written into your Figma file</h2>
