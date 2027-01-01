@@ -407,8 +407,14 @@ export default {
         { id: "price", q: "Trial and price", wide: true, a: [
           "Seven days of full access from the first time you run Frame Multiplier. After that, filling frames is the paid part, at US$49 a month: Multiply, Import updates and Multiply this one. Scan, Setup and every setting, the plan and score for every frame, the card and its preview, Import brief with AI, Clear frames and Promote to master stay free. The subscription is through Figma.",
         ] },
-        { id: "privacy", q: "Where your work goes", a: [
-          "Nowhere. Frame Multiplier makes no network connections. Everything it works out is stored in your Figma file.",
+        { id: "price-resize", q: "Pay Per Resize: price", wide: true, a: [
+          "Frame Multiplier → Pay Per Resize is a separate plugin with no subscription. Multiply makes previews, which are free, and releasing working frames costs A$1 a frame, paid from credit bought at Stripe's checkout.",
+        ] },
+        { id: "privacy", q: "Subscription version: where your work goes", a: [
+          "Nowhere. The subscription version makes no network connections, and everything it works out is stored in your Figma file.",
+        ] },
+        { id: "privacy-resize", q: "Pay Per Resize: what it sends", wide: true, a: [
+          "Pay Per Resize connects to an order server run by Monochrome Systems when you buy credit, release frames and deliver them. It sends your credit code, a random token for the file and the ids of the frames. It doesn't send artwork, text, layer names or frame names, and it sends the file's name only if you turn that on. Its privacy page, monochromesystems.com.au/help/frame-multiplier/privacy, lists everything it sends, how long it is kept and how to have it deleted.",
         ] },
       ],
     }],

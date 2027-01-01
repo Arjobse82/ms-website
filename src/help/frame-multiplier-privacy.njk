@@ -24,10 +24,12 @@ eleventyExcludeFromCollections: true
 <div class="container doc-col">
 {% raw %}
   <h1>Privacy</h1>
-  <p class="updated">Last updated: 26 December 2026</p>
+  <p class="updated">Last updated: 1 January 2027</p>
 
-  <p>This page covers Frame Multiplier, the free Figma plugin where you pay to release frames. The
-    subscription version of the plugin makes no network connections and has
+  <p>This page covers Frame Multiplier &rarr; Pay Per Resize, the free Figma plugin where you pay to
+    release frames. It is made by Monochrome Systems, which also runs the order server it connects to. The
+    page also covers Frame Multiplier inside Studio Tools, which works the same way. The subscription
+    version of the plugin makes no network connections and has
     <a href="https://monochrome-downloads.github.io/monochrome-services/frame-multiplier/privacy/">its own policy</a>.
     How the order server is secured, and how to report a security problem, is on the
     <a href="/help/frame-multiplier/security/">security page</a>.</p>
@@ -45,8 +47,8 @@ eleventyExcludeFromCollections: true
 
   <h2>What the plugin sends, and to whom</h2>
 
-  <p>The plugin talks to one address, our order server, hosted on Cloudflare, and only over HTTPS. It
-    sends:</p>
+  <p>The plugin talks to one address, the order server, and only over HTTPS. Monochrome Systems runs the
+    server, and it is hosted on Cloudflare. The plugin sends:</p>
   <ul>
     <li><strong>When you buy credit:</strong> the amount, and your credit code if you already have one.
       The server makes a checkout for that amount and the plugin opens it in your browser. Your first
@@ -67,6 +69,22 @@ eleventyExcludeFromCollections: true
   <p>Like any website, Cloudflare sees the internet address each request comes from. The order server
     uses it to limit how many calls one address can make in a minute, and does not store it.</p>
 
+  <h2>When the plugin connects</h2>
+
+  <p>A release starts only when you press Release, and rounds 2 and 3 only when you press Deliver. If you
+    press Release without enough credit, Stripe's checkout opens, and the release carries on once you have
+    paid. Scanning, changing a setting and making previews don't need the server.</p>
+  <p>The plugin makes these requests without a click. None of them starts a release you didn't press for:</p>
+  <ul>
+    <li>If there is a credit code on your computer, the plugin reads its balance when you open it and
+      while you use it, at most once a minute.</li>
+    <li>While a checkout is open, it checks whether the payment has gone through.</li>
+    <li>If a release or a delivery got no answer, for example because the connection dropped, it asks the
+      server about it again.</li>
+    <li>It looks up orders that are waiting for payment, and orders with no rounds left, in case support
+      has added some.</li>
+  </ul>
+
   <h2>Payments</h2>
 
   <p>Credit is bought through Stripe's checkout. Stripe is the seller, so the sale is made through it:
@@ -77,7 +95,7 @@ eleventyExcludeFromCollections: true
     amount. We use them to answer your support and refund questions, and for our own accounts. The
     order server stores the payment's reference number, not your name or email.</p>
 
-  <h2>What the order server keeps</h2>
+  <h2>What the order server keeps, and for how long</h2>
 
   <p>For each credit code: the code, and every pack and release made with it (the date, the amount, the
     number of frames and, if you turned it on, the file's name). Your balance is the sum of these.</p>
@@ -99,6 +117,15 @@ eleventyExcludeFromCollections: true
       that release's id for 30 days, so it can't be charged later by mistake. The id is made from your
       credit code, the file's token and a random number, and none of them can be read back from it.</li>
   </ul>
+
+  <h2>Having your data deleted</h2>
+
+  <p>Email <a href="mailto:{% endraw %}{{ site.support }}{% raw %}">{% endraw %}{{ site.support }}{% raw %}</a>
+    from the address you used at the checkout, so we can find your payment, and say what you want deleted:
+    an order, or your credit code and its history. We delete an order once its rounds have ended, and a
+    credit code once there is no credit on it. Stripe keeps its own record of the payment, under its own
+    privacy policy.</p>
+  <p>What the plugin keeps in your Figma file is deleted with the file.</p>
 
   <h2>What is written into your Figma file</h2>
 
